@@ -422,6 +422,8 @@ def _build_hslu_preamble_latex(config: Any, profile: Any) -> str:
     accent_rgb = _hex_to_rgb_str(accent_hex)
     muted_hex = "#A4B0C2" if is_dark else "#4E5664"
     muted_rgb = _hex_to_rgb_str(muted_hex)
+    surface_hex = "#171E29" if is_dark else "#F4F5F7"
+    surface_rgb = _hex_to_rgb_str(surface_hex)
 
     # Resolve logo file name if enabled
     logo_file = ""
@@ -515,6 +517,7 @@ def _build_hslu_preamble_latex(config: Any, profile: Any) -> str:
 %% ============================================================
 \definecolor{{hsluDeptAccent}}{{rgb}}{{{accent_rgb}}}
 \definecolor{{hsluMuted}}{{rgb}}{{{muted_rgb}}}
+\definecolor{{hsluSurface}}{{rgb}}{{{surface_rgb}}}
 
 \newif\ifhsluSeparateCover
 {sep_cover_flag}
@@ -566,12 +569,24 @@ def _build_hslu_preamble_latex(config: Any, profile: Any) -> str:
 \newenvironment{{hsluDeclaration}}[1]{{%
   \par\vspace{{1.2em}}%
   \begin{{tcolorbox}}[enhanced, breakable, sharp corners, arc=0pt,
-    colback=ddpagebackground, colframe=hsluDeptAccent,
-    boxrule=0pt, leftrule=2pt, top=6pt, bottom=6pt, left=12pt, right=8pt]%
+    colback=hsluSurface, coltext=ddbodytextcolor, colframe=hsluDeptAccent,
+    boxrule=0pt, leftrule=2pt, top=8pt, bottom=8pt, left=12pt, right=10pt]%
   {{\sffamily\large\bfseries\color{{hsluDeptAccent}} #1\par}}\medskip
 }}{{%
   \end{{tcolorbox}}\par
 }}
+
+%% Dark/light-safe PGFPlots legend & axis defaults
+\makeatletter
+\AtBeginDocument{{%
+  \@ifpackageloaded{{pgfplots}}{{%
+    \pgfplotsset{{
+      every axis legend/.append style={{fill=hsluSurface, draw=hsluMuted, text=ddbodytextcolor}},
+      every axis/.append style={{axis line style={{draw=hsluMuted}}, tick style={{draw=hsluMuted}}, major grid style={{draw=hsluMuted!35}}}},
+    }}%
+  }}{{}}%
+}}
+\makeatother
 
 %% Hanging-indent bibliography (APA 7th / Eulenskript §2.3.1)
 \AtBeginEnvironment{{sphinxthebibliography}}{{%

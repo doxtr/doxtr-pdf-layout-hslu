@@ -6,14 +6,15 @@
 
 \providecommand{\ddCurrentCodeLang}{generic}
 
-<% for lang, conf in doxtr_code.items() %>
-\definecolor{ddcodebg_<< lang >>}{rgb}{<< conf.content_background_color_cmyk >>}
-\definecolor{ddcodefg_<< lang >>}{rgb}{<< conf.content_font_color_cmyk >>}
-\definecolor{ddcodetitlebg_<< lang >>}{rgb}{<< conf.title_background_color_cmyk >>}
-\definecolor{ddcodetitlefg_<< lang >>}{rgb}{<< conf.title_font_color_cmyk >>}
-\definecolor{ddcodeborder_<< lang >>}{rgb}{<< conf.border_color_cmyk >>}
-\definecolor{ddcodeicon_<< lang >>}{rgb}{<< conf.icon_color_cmyk >>}
+<% set generic_conf = doxtr_code.get('generic') or (doxtr_code.values() | list | first) %>
+\definecolor{ddcodebg_generic}{rgb}{<< generic_conf.content_background_color_cmyk >>}
+\definecolor{ddcodefg_generic}{rgb}{<< generic_conf.content_font_color_cmyk >>}
+\definecolor{ddcodetitlebg_generic}{rgb}{<< generic_conf.title_background_color_cmyk >>}
+\definecolor{ddcodetitlefg_generic}{rgb}{<< generic_conf.title_font_color_cmyk >>}
+\definecolor{ddcodeborder_generic}{rgb}{<< generic_conf.border_color_cmyk >>}
+\definecolor{ddcodeicon_generic}{rgb}{<< generic_conf.icon_color_cmyk >>}
 
+<% for lang, conf in doxtr_code.items() %>
 \expandafter\def\csname ddIconCommand<< lang >>\endcsname{<< conf.icon >>}
 
 <% set title_parts = [] %>
@@ -23,7 +24,7 @@
   <% set dummy = title_parts.append('\\ifx\\ddCurrentCodeCaption\\empty\\MakeUppercase{\\ddCurrentCodeLang}\\else\\@ifundefined{c@ddlisting}{}{\\ifnum\\value{ddlisting}>0\\relax Listing \\theddlisting: \\fi}\\ddCurrentCodeCaption\\fi') %>
 <% endif %>
 
-\tcbset{doxtrcodestyle<< lang >>/.style={colback=ddcodebg_<< lang >>, coltext=ddcodefg_<< lang >>, colframe=ddcodeborder_<< lang >>, colbacktitle=ddcodetitlebg_<< lang >>, coltitle=ddcodetitlefg_<< lang >>, boxrule=<< conf.border_width >>, leftrule=2pt, fontupper=<% if conf.content_font %>\fontspec{<< conf.content_font >>}<% endif %><< conf.content_font_size >>, fonttitle=<% if conf.title_font %>\fontspec{<< conf.title_font >>}<% endif %><< conf.title_font_size >>\bfseries, title={\vspace*{0.1ex}<< title_parts | join('') >>}}}
+\tcbset{doxtrcodestyle<< lang >>/.style={colback=ddcodebg_generic, coltext=ddcodefg_generic, colframe=ddcodeborder_generic, colbacktitle=ddcodetitlebg_generic, coltitle=ddcodetitlefg_generic, boxrule=<< conf.border_width >>, leftrule=2pt, fontupper=<% if conf.content_font %>\fontspec{<< conf.content_font >>}<% endif %><< conf.content_font_size >>, fonttitle=<% if conf.title_font %>\fontspec{<< conf.title_font >>}<% endif %><< conf.title_font_size >>\bfseries, title={\vspace*{0.1ex}<< title_parts | join('') >>}}}
 <% endfor %>
 
 \tcolorboxenvironment{sphinxVerbatim}{enhanced, breakable, sharp corners, arc=0pt, boxsep=0pt, left=0.9em, right=0.9em, top=0.45em, bottom=0.45em, toptitle=0.4ex, bottomtitle=0.4ex, before=\doxtr@cap@breakable@pagegoal, doxtrcodestylegeneric, doxtrcodestyle\ddCurrentCodeLang/.try}

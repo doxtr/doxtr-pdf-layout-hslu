@@ -32,10 +32,25 @@
   \noindent\begin{minipage}{\linewidth}%
     \raggedright
     <% if t_conf.title_font %>\fontspec{<< t_conf.title_font >>}<% endif %><< t_conf.title_font_size >>%
+    \color{ddbodytextcolor}%
     {\bfseries\color{hsluDeptAccent}#1:}\hspace{0.45em}#2\par
   \end{minipage}%
   \endgroup
   \vskip 0.3\baselineskip
+}
+
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols{@{}p{\linewidth}@{}}{%
+    \begingroup
+    \def\sphinxAtStartPar{\relax}%
+    \gdef\sphinxlongtablecapskipadjust{0pt}%
+    \raggedright
+    <% if t_conf.title_font %>\fontspec{<< t_conf.title_font >>}<% endif %><< t_conf.title_font_size >>%
+    \color{ddbodytextcolor}%
+    {\bfseries\color{hsluDeptAccent}#1{#2:}}\hspace{0.45em}#3\par
+    \vskip 0.35\baselineskip
+    \endgroup
+  }%
 }
 
 \makeatother

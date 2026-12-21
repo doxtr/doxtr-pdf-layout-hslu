@@ -230,3 +230,27 @@ def test_pdf_lualatex_compiles_light_and_dark(tmp_path: Path) -> None:
             assert res.returncode == 0, f"lualatex failed (dark={dark}):\n{res.stdout[-3000:]}"
         pdf_file = tex_file.with_suffix(".pdf")
         assert pdf_file.is_file() and pdf_file.stat().st_size > 10_000
+
+
+def test_pdf_dark_mode_wcag_templates() -> None:
+    cfg_dark = SimpleNamespace(doxtr_dark_mode=True, project="Test", author="Author", language="de")
+    profile = pdf_hslu._resolve_profile_safe(cfg_dark)
+    preamble = pdf_hslu._build_hslu_preamble_latex(cfg_dark, profile)
+    assert r"\definecolor{hsluSurface}{rgb}" in preamble
+    assert "colback=hsluSurface" in preamble
+    assert "coltext=ddbodytextcolor" in preamble
+    assert r"\@ifpackageloaded{pgfplots}" in preamble
+    assert "every axis legend/.append style" in preamble
+
+    code_tpl = (pdf_hslu.LATEX_STYLES_DIR / "code" / "default.tex_t").read_text(encoding="utf-8")
+    assert "ddcodetitlebg_generic" in code_tpl
+    assert "ddcodetitlefg_generic" in code_tpl
+    assert "ddcodetitlebg_<< lang >>" not in code_tpl
+    assert "ddcodetitlefg_<< lang >>" not in code_tpl
+
+    table_tpl = (pdf_hslu.LATEX_STYLES_DIR / "table" / "default.tex_t").read_text(encoding="utf-8")
+    assert r"\LT@makecaption" in table_tpl
+    assert r"\color{ddbodytextcolor}" in table_tpl
+    assert r"\sphinxlongtablecapskipadjust{0pt}" in table_tpl
+    lt_block = table_tpl.split(r"\LT@makecaption", 1)[1]
+    assert r"\def\par{\relax}" not in lt_block
