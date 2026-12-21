@@ -13,7 +13,7 @@ from doxtr_theme_core import (
     register_layout,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 LATEX_STYLES_DIR = PACKAGE_DIR / "latex_styles"
@@ -82,10 +82,10 @@ def _resolve_profile_safe(config: Any) -> Any:
             header_style="eulenskript",
             text_align="justify",
             show_list_of_listings=False,
-            show_logo=bool(getattr(config, "hslu_show_logo", True)),
+            show_logo=bool(getattr(config, "doxtr_theme_hslu_show_logo", True)),
             dept_accent_light="#00508C",
             dept_accent_dark="#6DB3F2",
-            document_meta=dict(getattr(config, "hslu_document_meta", None) or {}),
+            document_meta=dict(getattr(config, "doxtr_theme_hslu_document_meta", None) or {}),
         )
 
 
@@ -650,7 +650,7 @@ def _on_config_inited_hslu_pdf(app: Any, config: Any) -> None:
     if "doxtr_show_release" not in raw:
         config.doxtr_show_release = False
 
-    # Suppress core footer logo when hslu_show_logo = False (our preamble controls header/footer logo)
+    # Suppress core footer logo when doxtr_theme_hslu_show_logo = False (our preamble controls header/footer logo)
     if not profile.show_logo:
         config.latex_logo = None
         globals_cfg = dict(getattr(config, "doxtr_globals", None) or {})
@@ -669,7 +669,7 @@ def _on_config_inited_hslu_pdf(app: Any, config: Any) -> None:
 
     latex_elements = dict(getattr(config, "latex_elements", None) or {})
     raw_le = raw.get("latex_elements") or {}
-    if bool(getattr(config, "hslu_explicit_toc", False)) and "tableofcontents" not in raw_le:
+    if bool(getattr(config, "doxtr_theme_hslu_explicit_toc", False)) and "tableofcontents" not in raw_le:
         latex_elements["tableofcontents"] = ""
     if "extraclassoptions" not in raw_le:
         if profile.print_mode == "oneside":

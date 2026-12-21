@@ -45,7 +45,7 @@ def _make_mini_project(
     src.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (320, 120), (20, 80, 140)).save(src / "chart.png")
 
-    extra_cit = f'hslu_citation_style = "{citation_style}"\n' if citation_style else ""
+    extra_cit = f'doxtr_theme_hslu_citation_style = "{citation_style}"\n' if citation_style else ""
     (src / "conf.py").write_text(
         f"""
 project = "Wissenschaftliche Musterarbeit"
@@ -53,12 +53,12 @@ author = "Laura Beispiel"
 language = "de"
 extensions = ["doxtr_theme_hslu", "sphinxcontrib.bibtex"]
 bibtex_bibfiles = ["refs.bib"]
-hslu_department = "{department}"
-hslu_show_logo = {show_logo}
-hslu_explicit_toc = True
+doxtr_theme_hslu_department = "{department}"
+doxtr_theme_hslu_show_logo = {show_logo}
+doxtr_theme_hslu_explicit_toc = True
 {extra_cit}doxtr_dark_mode = {dark_mode}
-hslu_enforce_hierarchy = "off"
-hslu_document_meta = {{
+doxtr_theme_hslu_enforce_hierarchy = "off"
+doxtr_theme_hslu_document_meta = {{
     "program": "Master of Science",
     "work_type": "Master-Thesis",
     "date": "21. Dezember 2026",

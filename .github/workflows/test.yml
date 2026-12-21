@@ -23,6 +23,6 @@ jobs:
           pip install build pytest sphinx-needs pillow sphinxcontrib-bibtex
           python -m build
           pip install "doxtr-theme-core>=0.8.0" "doxtr-pdf-layout-core>=0.1.0"
-          pip install "doxtr-theme-hslu>=0.1.0" || true
+          pip install "doxtr-theme-hslu>=0.2.0" || true
           pip install --no-deps dist/*.whl
           python -m pytest tests/ -v --tb=short
