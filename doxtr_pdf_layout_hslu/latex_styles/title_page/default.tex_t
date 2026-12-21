@@ -1,0 +1,123 @@
+<# HSLU Swiss Academic 2-page Deckblatt + Titelblatt cover template. #>
+
+\usetikzlibrary{calc}
+\definecolor{titlepagecolor}{rgb}{<< doxtr_title_page_color or doxtr_page_bg_cmyk >>}
+
+\makeatletter
+\renewcommand{\sphinxmaketitle}{%
+  \let\sphinxrestorepageanchors\relax
+  \if@twoside\if@openright\cleardoublepage\fi\fi
+
+  %% --- PAGE 1: DECKBLATT ---
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \pagecolor{titlepagecolor}%
+    \begin{tikzpicture}[remember picture, overlay]
+      %% Swiss minimalist top accent rule (department-specific)
+      \fill[hsluDeptAccent]
+        (current page.north west) rectangle ([yshift=-6mm]current page.north east);
+      %% Subtle vertical Swiss datum rule
+      \draw[ddtitlecolor!18!titlepagecolor, line width=0.5pt]
+        ([xshift=25mm, yshift=-26mm]current page.north west) -- ([xshift=25mm, yshift=25mm]current page.south west);
+    \end{tikzpicture}%
+    \vspace*{14mm}
+    \noindent
+    \begin{minipage}[t]{\textwidth}
+      \ifhsluShowLogo
+        \includegraphics[height=14mm]{\hsluLogoFile}\par
+        \vspace*{16mm}
+      \else
+        \vspace*{6mm}
+      \fi
+      {\sffamily\fontsize{12pt}{16pt}\selectfont\bfseries\color{ddtitlecolor}\hsluSchool\par}
+      \ifx\hsluProgram\empty\else
+        {\sffamily\fontsize{11pt}{15pt}\selectfont\color{ddsubtitlecolor}\hsluProgram\par}
+      \fi
+      \vspace*{28mm}
+      {\sffamily\fontsize{10pt}{13pt}\selectfont\bfseries\color{hsluDeptAccent}\MakeUppercase{\hsluWorkType}\par}
+      \vspace*{4mm}
+      {\color{hsluDeptAccent}\rule{38mm}{1.8pt}\par}
+      \vspace*{7mm}
+      {\sffamily\fontsize{26pt}{32pt}\selectfont\bfseries\color{ddtitlecolor}\raggedright\hsluTitle\par}
+      \ifx\hsluSubtitle\empty\else
+        \vspace*{6mm}
+        {\sffamily\fontsize{14pt}{19pt}\selectfont\color{ddsubtitlecolor}\raggedright\hsluSubtitle\par}
+      \fi
+    \end{minipage}
+    \vfill
+    \noindent
+    \begin{minipage}[b]{\textwidth}
+      {\color{ddtitlecolor!25!titlepagecolor}\rule{\textwidth}{0.5pt}\par}
+      \vspace*{5mm}
+      {\sffamily\fontsize{11pt}{15pt}\selectfont\color{ddauthorcolor}\textbf{\hsluAuthorNames}\par}
+      \vspace*{2mm}
+      {\sffamily\fontsize{10pt}{14pt}\selectfont\color{dddatecolor}%
+        \hsluDate
+        \ifx\hsluLearningGroup\empty\else\hspace{0.6em}\textbar\hspace{0.6em}\hsluLearningGroup\fi
+      \par}
+    \end{minipage}
+    \vspace*{14mm}
+  \end{titlepage}%
+
+  %% --- PAGE 2: TITELBLATT (if enabled by profile) ---
+  \ifhsluSeparateCover
+    \clearpage
+    \thispagestyle{empty}%
+    \pagecolor{titlepagecolor}%
+    \vspace*{8mm}
+    \noindent
+    \begin{minipage}[t]{\textwidth}
+      {\sffamily\fontsize{11pt}{15pt}\selectfont\bfseries\color{ddtitlecolor}\hsluSchool\par}
+      \ifx\hsluProgram\empty\else
+        {\sffamily\fontsize{10pt}{14pt}\selectfont\color{ddsubtitlecolor}\hsluProgram\par}
+      \fi
+      \vspace*{7mm}
+      {\sffamily\fontsize{9.5pt}{12pt}\selectfont\bfseries\color{hsluDeptAccent}\MakeUppercase{\hsluWorkType}\par}
+      \vspace*{3mm}
+      {\sffamily\fontsize{19pt}{24pt}\selectfont\bfseries\color{ddtitlecolor}\raggedright\hsluTitle\par}
+      \ifx\hsluSubtitle\empty\else
+        \vspace*{3mm}
+        {\sffamily\fontsize{11.5pt}{15.5pt}\selectfont\color{ddsubtitlecolor}\raggedright\hsluSubtitle\par}
+      \fi
+      \vspace*{5mm}
+      {\color{ddtitlecolor!25!titlepagecolor}\rule{\textwidth}{0.5pt}\par}
+      \vspace*{4mm}
+      {\sffamily\fontsize{9.5pt}{13pt}\selectfont\color{dddatecolor}%
+        \textbf{Datum:} \hsluDate
+        \ifx\hsluLearningGroup\empty\else\hspace{1.4em}\textbf{Lerngruppe:} \hsluLearningGroup\fi
+      \par}
+      \vspace*{10mm}
+      {\sffamily\fontsize{9pt}{12pt}\selectfont\bfseries\color{hsluDeptAccent}\MakeUppercase{Autorinnen und Autoren}\par}
+      \vspace*{2.5mm}
+      {\sffamily\fontsize{9.5pt}{13.5pt}\selectfont\color{ddauthorcolor}\hsluAuthorsTable\par}
+      \ifx\hsluSupervisorsTable\empty\else
+        \vspace*{8mm}
+        {\sffamily\fontsize{9pt}{12pt}\selectfont\bfseries\color{hsluDeptAccent}\MakeUppercase{Betreuende Dozierende}\par}
+        \vspace*{2.5mm}
+        {\sffamily\fontsize{9.5pt}{13.5pt}\selectfont\color{ddauthorcolor}\hsluSupervisorsTable\par}
+      \fi
+      \ifx\hsluPartner\empty\else
+        \vspace*{8mm}
+        {\sffamily\fontsize{9pt}{12pt}\selectfont\bfseries\color{hsluDeptAccent}\MakeUppercase{Praxispartner}\par}
+        \vspace*{2.5mm}
+        {\sffamily\fontsize{9.5pt}{13.5pt}\selectfont\color{ddauthorcolor}\hsluPartner\par}
+      \fi
+    \end{minipage}
+    \vfill
+    \ifx\hsluCoverCredit\empty\else
+      {\color{ddtitlecolor!25!titlepagecolor}\rule{\textwidth}{0.4pt}\par}
+      \vspace*{2.5mm}
+      {\sffamily\fontsize{8pt}{11pt}\selectfont\color{dddatecolor}\hsluCoverCredit\par}
+    \fi
+    \vspace*{6mm}
+    \clearpage
+  \fi
+
+  %% Explicit page background restoration after Deckblatt (+ Titelblatt)
+  <% if doxtr_emit_pagecolor %>
+  \pagecolor{ddpagebackground}%
+  <% else %>
+  \nopagecolor
+  <% endif %>
+}
+\makeatother

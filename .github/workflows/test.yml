@@ -1,0 +1,28 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies and test
+        run: |
+          python -m pip install --upgrade pip
+          pip install build pytest sphinx-needs pillow sphinxcontrib-bibtex
+          python -m build
+          pip install "doxtr-theme-core>=0.8.0" "doxtr-pdf-layout-core>=0.1.0"
+          pip install "doxtr-theme-hslu>=0.1.0" || true
+          pip install --no-deps dist/*.whl
+          python -m pytest tests/ -v --tb=short
